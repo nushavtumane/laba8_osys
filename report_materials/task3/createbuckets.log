@@ -1,0 +1,8 @@
+ Container mylab3-minio  Running
+ Container mylab3-mc  Creating
+ Container mylab3-mc  Created
+Attaching to mylab3-mc
+mylab3-mc  | Added `local` successfully.
+mylab3-mc  | Bucket created successfully `local/medialab-store`.
+mylab3-mc  | [2026-12-15 11:48:06 UTC]     0B medialab-store/
+[Kmylab3-mc exited with code 0

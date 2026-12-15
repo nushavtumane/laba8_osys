@@ -1,0 +1,71 @@
+ Network my_task2_default  Creating
+ Network my_task2_default  Created
+ Volume my_task2_minio_data  Creating
+ Volume my_task2_minio_data  Created
+ Container mylab2-minio  Creating
+ Container mylab2-minio  Created
+ Container mylab2-mc  Creating
+ Container mylab2-mc  Created
+ Container mylab2-minio  Starting
+ Container mylab2-minio  Started
+ Container mylab2-mc  Starting
+ Container mylab2-mc  Started
+Waiting for MinIO at http://minio:9000...
+Mounting s3fs -> /mnt/s3fs
+Mounting goofys -> /mnt/goofys
+Mounts ready: /mnt/s3fs, /mnt/goofys
+Running [Sequential Write] on [s3fs] (100 iterations)...
+  -> time=1.71s, throughput=58.43 MB/s, iops=58.4, avg=17.11ms, p95=18.79ms, p99=19.80ms, errors=0
+Running [Sequential Write] on [goofys] (100 iterations)...
+  -> time=1.58s, throughput=63.23 MB/s, iops=63.2, avg=15.81ms, p95=17.08ms, p99=18.52ms, errors=0
+Running [Sequential Write] on [boto3] (100 iterations)...
+  -> time=1.23s, throughput=81.47 MB/s, iops=81.5, avg=12.27ms, p95=13.72ms, p99=15.31ms, errors=0
+Running [Sequential Read] on [s3fs] (100 iterations)...
+  -> time=0.54s, throughput=185.28 MB/s, iops=185.3, avg=5.40ms, p95=6.41ms, p99=7.15ms, errors=0
+Running [Sequential Read] on [goofys] (100 iterations)...
+  -> time=0.41s, throughput=243.37 MB/s, iops=243.4, avg=4.11ms, p95=5.27ms, p99=5.74ms, errors=0
+Running [Sequential Read] on [boto3] (100 iterations)...
+  -> time=0.43s, throughput=230.72 MB/s, iops=230.7, avg=4.33ms, p95=5.20ms, p99=5.51ms, errors=0
+Running [Random I/O] on [s3fs] (200 iterations)...
+  -> time=0.89s, throughput=0.87 MB/s, iops=223.8, avg=4.47ms, p95=6.19ms, p99=6.45ms, errors=0
+Running [Random I/O] on [goofys] (200 iterations)...
+  -> time=0.39s, throughput=2.00 MB/s, iops=511.7, avg=1.95ms, p95=2.66ms, p99=2.93ms, errors=0
+Running [Random I/O] on [boto3] (200 iterations)...
+  -> time=0.40s, throughput=1.96 MB/s, iops=502.3, avg=1.99ms, p95=2.57ms, p99=3.04ms, errors=0
+Running [Small Files] on [s3fs] (1000 iterations)...
+  -> time=8.57s, throughput=0.46 MB/s, iops=116.7, avg=8.57ms, p95=10.00ms, p99=10.94ms, errors=0
+Running [Small Files] on [goofys] (1000 iterations)...
+  -> time=4.49s, throughput=0.87 MB/s, iops=222.6, avg=4.49ms, p95=5.54ms, p99=5.97ms, errors=0
+Running [Small Files] on [boto3] (1000 iterations)...
+  -> time=4.07s, throughput=0.96 MB/s, iops=246.0, avg=4.07ms, p95=4.85ms, p99=5.21ms, errors=0
+Running [Metadata Ops] on [s3fs] (200 iterations)...
+  -> time=1.79s, throughput=0.00 MB/s, iops=111.6, avg=8.96ms, p95=10.44ms, p99=11.02ms, errors=0
+Running [Metadata Ops] on [goofys] (200 iterations)...
+  -> time=1.06s, throughput=0.00 MB/s, iops=187.8, avg=5.32ms, p95=6.43ms, p99=6.75ms, errors=0
+Running [Metadata Ops] on [boto3] (200 iterations)...
+  -> time=1.47s, throughput=0.00 MB/s, iops=135.9, avg=7.36ms, p95=9.02ms, p99=10.00ms, errors=0
+Saved raw results to measurements/results.json
+
+=================================================================================================
+Workload           Storage   Iter  Time(s)      MB/s      IOPS   Avg(ms)   P95(ms)   P99(ms)  Err
+-------------------------------------------------------------------------------------------------
+sequential_write   s3fs       100     1.71     58.43      58.4     17.11     18.79     19.80    0
+sequential_write   goofys     100     1.58     63.23      63.2     15.81     17.08     18.52    0
+sequential_write   boto3      100     1.23     81.47      81.5     12.27     13.72     15.31    0
+sequential_read    s3fs       100     0.54    185.28     185.3      5.40      6.41      7.15    0
+sequential_read    goofys     100     0.41    243.37     243.4      4.11      5.27      5.74    0
+sequential_read    boto3      100     0.43    230.72     230.7      4.33      5.20      5.51    0
+random_io          s3fs       200     0.89      0.87     223.8      4.47      6.19      6.45    0
+random_io          goofys     200     0.39      2.00     511.7      1.95      2.66      2.93    0
+random_io          boto3      200     0.40      1.96     502.3      1.99      2.57      3.04    0
+small_files        s3fs      1000     8.57      0.46     116.7      8.57     10.00     10.94    0
+small_files        goofys    1000     4.49      0.87     222.6      4.49      5.54      5.97    0
+small_files        boto3     1000     4.07      0.96     246.0      4.07      4.85      5.21    0
+metadata_ops       s3fs       200     1.79      0.00     111.6      8.96     10.44     11.02    0
+metadata_ops       goofys     200     1.06      0.00     187.8      5.32      6.43      6.75    0
+metadata_ops       boto3      200     1.47      0.00     135.9      7.36      9.02     10.00    0
+=================================================================================================
+
+Generated chart: measurements/throughput_comparison.png
+Generated chart: measurements/iops_comparison.png
+Generated chart: measurements/latency_percentiles.png

@@ -1,0 +1,61 @@
+--- PUT 1MB (HOT) ---
+[PUT] demo.bin -> HOT (1.00 MiB, MD5=da1e3af128dd3fdbe0cb119de7a2b352)
+--- STATUS HOT ---
+
+=== Hybrid Storage Inventory ===
+Filename               Tier          Size   Age(d)  Hits MD5 Checksum                       OnDisk
+--------------------------------------------------------------------------------------------------
+demo.bin               HOT       1.00 MiB      0.0     1 da1e3af128dd3fdbe0cb119de7a2b352   OK    
+
+--- Tier Summary ---
+  HOT  :   1 file(s), 1.00 MiB
+  WARM :   0 file(s), 0 B
+  COLD :   0 file(s), 0 B
+Policies: HOT->WARM after 7d | WARM->COLD after 30d
+
+--- AGE 8d & MIGRATE HOT->WARM ---
+[AGE] demo.bin: shifted last_accessed back by 8.0d (tier=HOT)
+[MIGRATE] demo.bin: HOT -> WARM (age=8.0d, size=1.00 MiB, MD5=da1e3af128dd3fdbe0cb119de7a2b352 verified)
+
+=== Hybrid Storage Inventory ===
+Filename               Tier          Size   Age(d)  Hits MD5 Checksum                       OnDisk
+--------------------------------------------------------------------------------------------------
+demo.bin               WARM      1.00 MiB      8.0     1 da1e3af128dd3fdbe0cb119de7a2b352   OK    
+
+--- Tier Summary ---
+  HOT  :   0 file(s), 0 B
+  WARM :   1 file(s), 1.00 MiB
+  COLD :   0 file(s), 0 B
+Policies: HOT->WARM after 7d | WARM->COLD after 30d
+
+--- AGE 35d & MIGRATE WARM->COLD ---
+[AGE] demo.bin: shifted last_accessed back by 35.0d (tier=WARM)
+[MIGRATE] demo.bin: WARM -> COLD (age=43.0d, size=1.00 MiB, MD5=da1e3af128dd3fdbe0cb119de7a2b352 verified)
+
+=== Hybrid Storage Inventory ===
+Filename               Tier          Size   Age(d)  Hits MD5 Checksum                       OnDisk
+--------------------------------------------------------------------------------------------------
+demo.bin               COLD      1.00 MiB     43.0     1 da1e3af128dd3fdbe0cb119de7a2b352   OK    
+
+--- Tier Summary ---
+  HOT  :   0 file(s), 0 B
+  WARM :   0 file(s), 0 B
+  COLD :   1 file(s), 1.00 MiB
+Policies: HOT->WARM after 7d | WARM->COLD after 30d
+
+--- GET (AUTO-PROMOTE COLD->HOT) ---
+[AUTO-PROMOTE] demo.bin: COLD -> HOT (MD5 verified)
+[GET] demo.bin (tier=HOT, size=1.00 MiB, hits=2, MD5=da1e3af128dd3fdbe0cb119de7a2b352 verified)
+--- HISTORY ---
+
+=== Operation History ===
+UTC Timestamp        Action   Filename           Transition           Size MD5 (short)  Details
+-----------------------------------------------------------------------------------------------
+2026-12-15 11:48:15  PUT      demo.bin           HOT              1.00 MiB da1e3af128   Generated 1.00 MiB synthetic video asset in HOT tier
+2026-12-15 11:48:15  AGE      demo.bin           HOT              1.00 MiB da1e3af128   Simulated +8.0d inactivity (total age 8.0d)
+2026-12-15 11:48:15  DEMOTE   demo.bin           HOT->WARM        1.00 MiB da1e3af128   Migrated after 8.0d idle (hot -> warm), MD5 verified
+2026-12-15 11:48:16  AGE      demo.bin           WARM             1.00 MiB da1e3af128   Simulated +35.0d inactivity (total age 43.0d)
+2026-12-15 11:48:16  DEMOTE   demo.bin           WARM->COLD       1.00 MiB da1e3af128   Migrated after 43.0d idle (warm -> cold), MD5 verified
+2026-12-15 11:48:16  PROMOTE  demo.bin           COLD->HOT        1.00 MiB da1e3af128   Auto-promoted on read (cold -> hot), MD5 verified
+2026-12-15 11:48:16  GET      demo.bin           HOT              1.00 MiB da1e3af128   Read after auto-promote from cold
+

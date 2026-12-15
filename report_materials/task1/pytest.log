@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/nusha/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/nusha/my_task1
+collecting ... collected 16 items
+
+test_fuse_fs.py::test_path_helpers PASSED                                [  6%]
+test_fuse_fs.py::test_database_validation_and_low_level_errors PASSED    [ 12%]
+test_fuse_fs.py::test_foreign_keys_pragma_and_cascade_delete PASSED      [ 18%]
+test_fuse_fs.py::test_root_initialized_and_listable PASSED               [ 25%]
+test_fuse_fs.py::test_create_open_flush_fsync_release_read_write_unlink PASSED [ 31%]
+test_fuse_fs.py::test_large_multichunk_read_write_and_offsets PASSED     [ 37%]
+test_fuse_fs.py::test_sparse_write_fills_gaps_with_zeros PASSED          [ 43%]
+test_fuse_fs.py::test_directories_and_special_characters_in_names PASSED [ 50%]
+test_fuse_fs.py::test_chmod_chown_utimens_and_statfs PASSED              [ 56%]
+test_fuse_fs.py::test_truncate_shrink_grow_and_zero_out PASSED           [ 62%]
+test_fuse_fs.py::test_rename_files_and_overwrite PASSED                  [ 68%]
+test_fuse_fs.py::test_rename_directory_recursive_and_prefix_isolation PASSED [ 75%]
+test_fuse_fs.py::test_error_conditions PASSED                            [ 81%]
+test_fuse_fs.py::test_persistence_across_reinstantiation PASSED          [ 87%]
+test_fuse_fs.py::test_concurrent_thread_safety PASSED                    [ 93%]
+test_fuse_fs.py::test_fuse_context_and_cli_entrypoint PASSED             [100%]
+
+============================== 16 passed in 0.22s ==============================

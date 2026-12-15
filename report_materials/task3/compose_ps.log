@@ -1,0 +1,4 @@
+NAME           IMAGE                COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+mylab3-app     my_task3-app         "/app/scripts/app-en…"   app       9 seconds ago    Up 2 seconds              
+mylab3-minio   pgsty/minio:latest   "/usr/bin/docker-ent…"   minio     16 seconds ago   Up 15 seconds (healthy)   0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+mylab3-s3fs    my_task3-s3fs        "/entrypoint.sh"         s3fs      9 seconds ago    Up 7 seconds (healthy)    
