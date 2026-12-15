@@ -1,0 +1,244 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-15T11:23:38.579042+00:00",
+    "quick": false,
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "endpoint": "http://minio:9000",
+    "bucket": "s3data",
+    "storages": [
+      "s3fs",
+      "goofys",
+      "boto3"
+    ],
+    "workloads": [
+      "sequential_write",
+      "sequential_read",
+      "random_io",
+      "small_files",
+      "metadata_ops"
+    ]
+  },
+  "results": {
+    "sequential_write": {
+      "s3fs": {
+        "name": "s3fs:sequential_write",
+        "storage": "s3fs",
+        "workload": "sequential_write",
+        "iterations": 100,
+        "total_bytes": 104857600,
+        "total_time_sec": 1.742,
+        "throughput_mbps": 57.4056,
+        "iops": 57.41,
+        "latency_avg_ms": 17.42,
+        "latency_p95_ms": 19.359,
+        "latency_p99_ms": 19.937,
+        "errors": 0
+      },
+      "goofys": {
+        "name": "goofys:sequential_write",
+        "storage": "goofys",
+        "workload": "sequential_write",
+        "iterations": 100,
+        "total_bytes": 104857600,
+        "total_time_sec": 1.6577,
+        "throughput_mbps": 60.3247,
+        "iops": 60.32,
+        "latency_avg_ms": 16.577,
+        "latency_p95_ms": 19.306,
+        "latency_p99_ms": 19.905,
+        "errors": 0
+      },
+      "boto3": {
+        "name": "boto3:sequential_write",
+        "storage": "boto3",
+        "workload": "sequential_write",
+        "iterations": 100,
+        "total_bytes": 104857600,
+        "total_time_sec": 1.2763,
+        "throughput_mbps": 78.3538,
+        "iops": 78.35,
+        "latency_avg_ms": 12.763,
+        "latency_p95_ms": 15.096,
+        "latency_p99_ms": 15.92,
+        "errors": 0
+      }
+    },
+    "sequential_read": {
+      "s3fs": {
+        "name": "s3fs:sequential_read",
+        "storage": "s3fs",
+        "workload": "sequential_read",
+        "iterations": 100,
+        "total_bytes": 104857600,
+        "total_time_sec": 0.5875,
+        "throughput_mbps": 170.2057,
+        "iops": 170.21,
+        "latency_avg_ms": 5.875,
+        "latency_p95_ms": 7.181,
+        "latency_p99_ms": 7.95,
+        "errors": 0
+      },
+      "goofys": {
+        "name": "goofys:sequential_read",
+        "storage": "goofys",
+        "workload": "sequential_read",
+        "iterations": 100,
+        "total_bytes": 104857600,
+        "total_time_sec": 0.4389,
+        "throughput_mbps": 227.8357,
+        "iops": 227.84,
+        "latency_avg_ms": 4.389,
+        "latency_p95_ms": 5.614,
+        "latency_p99_ms": 6.474,
+        "errors": 0
+      },
+      "boto3": {
+        "name": "boto3:sequential_read",
+        "storage": "boto3",
+        "workload": "sequential_read",
+        "iterations": 100,
+        "total_bytes": 104857600,
+        "total_time_sec": 0.4743,
+        "throughput_mbps": 210.8245,
+        "iops": 210.82,
+        "latency_avg_ms": 4.743,
+        "latency_p95_ms": 5.758,
+        "latency_p99_ms": 6.228,
+        "errors": 0
+      }
+    },
+    "random_io": {
+      "s3fs": {
+        "name": "s3fs:random_io",
+        "storage": "s3fs",
+        "workload": "random_io",
+        "iterations": 200,
+        "total_bytes": 819200,
+        "total_time_sec": 0.9537,
+        "throughput_mbps": 0.8192,
+        "iops": 209.72,
+        "latency_avg_ms": 4.768,
+        "latency_p95_ms": 6.448,
+        "latency_p99_ms": 7.809,
+        "errors": 0
+      },
+      "goofys": {
+        "name": "goofys:random_io",
+        "storage": "goofys",
+        "workload": "random_io",
+        "iterations": 200,
+        "total_bytes": 819200,
+        "total_time_sec": 0.4602,
+        "throughput_mbps": 1.6975,
+        "iops": 434.56,
+        "latency_avg_ms": 2.301,
+        "latency_p95_ms": 3.391,
+        "latency_p99_ms": 3.662,
+        "errors": 0
+      },
+      "boto3": {
+        "name": "boto3:random_io",
+        "storage": "boto3",
+        "workload": "random_io",
+        "iterations": 200,
+        "total_bytes": 819200,
+        "total_time_sec": 0.4518,
+        "throughput_mbps": 1.7291,
+        "iops": 442.65,
+        "latency_avg_ms": 2.259,
+        "latency_p95_ms": 2.94,
+        "latency_p99_ms": 3.845,
+        "errors": 0
+      }
+    },
+    "small_files": {
+      "s3fs": {
+        "name": "s3fs:small_files",
+        "storage": "s3fs",
+        "workload": "small_files",
+        "iterations": 1000,
+        "total_bytes": 4096000,
+        "total_time_sec": 9.2025,
+        "throughput_mbps": 0.4245,
+        "iops": 108.67,
+        "latency_avg_ms": 9.202,
+        "latency_p95_ms": 11.11,
+        "latency_p99_ms": 13.171,
+        "errors": 0
+      },
+      "goofys": {
+        "name": "goofys:small_files",
+        "storage": "goofys",
+        "workload": "small_files",
+        "iterations": 1000,
+        "total_bytes": 4096000,
+        "total_time_sec": 4.7971,
+        "throughput_mbps": 0.8143,
+        "iops": 208.46,
+        "latency_avg_ms": 4.797,
+        "latency_p95_ms": 6.401,
+        "latency_p99_ms": 7.515,
+        "errors": 0
+      },
+      "boto3": {
+        "name": "boto3:small_files",
+        "storage": "boto3",
+        "workload": "small_files",
+        "iterations": 1000,
+        "total_bytes": 4096000,
+        "total_time_sec": 4.2254,
+        "throughput_mbps": 0.9245,
+        "iops": 236.67,
+        "latency_avg_ms": 4.225,
+        "latency_p95_ms": 5.351,
+        "latency_p99_ms": 5.94,
+        "errors": 0
+      }
+    },
+    "metadata_ops": {
+      "s3fs": {
+        "name": "s3fs:metadata_ops",
+        "storage": "s3fs",
+        "workload": "metadata_ops",
+        "iterations": 200,
+        "total_bytes": 0,
+        "total_time_sec": 1.8993,
+        "throughput_mbps": 0.0,
+        "iops": 105.3,
+        "latency_avg_ms": 9.497,
+        "latency_p95_ms": 12.019,
+        "latency_p99_ms": 14.21,
+        "errors": 0
+      },
+      "goofys": {
+        "name": "goofys:metadata_ops",
+        "storage": "goofys",
+        "workload": "metadata_ops",
+        "iterations": 200,
+        "total_bytes": 0,
+        "total_time_sec": 1.0483,
+        "throughput_mbps": 0.0,
+        "iops": 190.78,
+        "latency_avg_ms": 5.242,
+        "latency_p95_ms": 6.305,
+        "latency_p99_ms": 7.103,
+        "errors": 0
+      },
+      "boto3": {
+        "name": "boto3:metadata_ops",
+        "storage": "boto3",
+        "workload": "metadata_ops",
+        "iterations": 200,
+        "total_bytes": 0,
+        "total_time_sec": 1.5723,
+        "throughput_mbps": 0.0,
+        "iops": 127.2,
+        "latency_avg_ms": 7.861,
+        "latency_p95_ms": 9.792,
+        "latency_p99_ms": 10.353,
+        "errors": 0
+      }
+    }
+  }
+}
